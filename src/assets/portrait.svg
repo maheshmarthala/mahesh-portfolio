@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 700" fill="none">
+  <defs>
+    <!-- Main orb gradient -->
+    <radialGradient id="orbGradient" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#E8F1F8" stop-opacity="0.95"/>
+      <stop offset="25%" stop-color="#9BB3C4" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#3D4A56" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0C0C0C" stop-opacity="1"/>
+    </radialGradient>
+
+    <!-- Rim light -->
+    <radialGradient id="rimGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="80%" stop-color="#0C0C0C" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#BBCCD7" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#BBCCD7" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Inner glow -->
+    <radialGradient id="innerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D7E2EA" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#646973" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0C0C0C" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Specular highlight -->
+    <radialGradient id="specular" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Node gradient -->
+    <radialGradient id="nodeGradient" cx="30%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#E8F1F8"/>
+      <stop offset="60%" stop-color="#7A8A99"/>
+      <stop offset="100%" stop-color="#2A3340"/>
+    </radialGradient>
+
+    <!-- Ambient halo behind everything -->
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BBCCD7" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#646973" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0C0C0C" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="softBlur">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <filter id="strongBlur">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+
+  <!-- Atmospheric halo -->
+  <circle cx="260" cy="380" r="280" fill="url(#halo)"/>
+
+  <!-- Orbital rings (faint) -->
+  <ellipse cx="260" cy="380" rx="240" ry="80" stroke="#3D4A56" stroke-width="1" stroke-opacity="0.25" fill="none" transform="rotate(-18 260 380)"/>
+  <ellipse cx="260" cy="380" rx="200" ry="55" stroke="#3D4A56" stroke-width="1" stroke-opacity="0.18" fill="none" transform="rotate(15 260 380)"/>
+  <ellipse cx="260" cy="380" rx="260" ry="100" stroke="#3D4A56" stroke-width="1" stroke-opacity="0.12" fill="none" transform="rotate(45 260 380)"/>
+
+  <!-- Background nodes (behind orb) -->
+  <g opacity="0.55">
+    <circle cx="80" cy="220" r="4" fill="url(#nodeGradient)"/>
+    <circle cx="455" cy="180" r="5" fill="url(#nodeGradient)"/>
+    <circle cx="40" cy="520" r="3.5" fill="url(#nodeGradient)"/>
+    <circle cx="480" cy="560" r="4" fill="url(#nodeGradient)"/>
+    <circle cx="120" cy="110" r="3" fill="url(#nodeGradient)"/>
+    <circle cx="430" cy="640" r="4" fill="url(#nodeGradient)"/>
+  </g>
+
+  <!-- Connection lines (neural pathways) -->
+  <g stroke="#646973" stroke-width="0.8" stroke-opacity="0.35" fill="none">
+    <path d="M 80 220 Q 170 280 260 380"/>
+    <path d="M 455 180 Q 360 270 260 380"/>
+    <path d="M 40 520 Q 150 470 260 380"/>
+    <path d="M 480 560 Q 380 480 260 380"/>
+    <path d="M 120 110 Q 200 230 260 380"/>
+    <path d="M 430 640 Q 360 520 260 380"/>
+  </g>
+
+  <!-- Main orb shadow / depth base -->
+  <ellipse cx="260" cy="600" rx="180" ry="20" fill="#000000" fill-opacity="0.5" filter="url(#strongBlur)"/>
+
+  <!-- Main orb body -->
+  <circle cx="260" cy="380" r="180" fill="url(#orbGradient)"/>
+
+  <!-- Inner glow -->
+  <circle cx="260" cy="380" r="180" fill="url(#innerGlow)"/>
+
+  <!-- Geometric inner structure (hex pattern hint) -->
+  <g stroke="#BBCCD7" stroke-width="0.5" stroke-opacity="0.25" fill="none">
+    <polygon points="260,260 340,310 340,400 260,450 180,400 180,310"/>
+    <polygon points="260,300 320,335 320,395 260,430 200,395 200,335"/>
+    <line x1="260" y1="260" x2="260" y2="450"/>
+    <line x1="180" y1="355" x2="340" y2="355"/>
+  </g>
+
+  <!-- Core small bright dot -->
+  <circle cx="260" cy="365" r="6" fill="#FFFFFF" fill-opacity="0.9" filter="url(#softBlur)"/>
+  <circle cx="260" cy="365" r="2.5" fill="#FFFFFF"/>
+
+  <!-- Rim light -->
+  <circle cx="260" cy="380" r="180" fill="url(#rimGradient)"/>
+
+  <!-- Specular highlight (top-left) -->
+  <ellipse cx="200" cy="290" rx="55" ry="35" fill="url(#specular)" transform="rotate(-25 200 290)"/>
+
+  <!-- Foreground floating nodes -->
+  <g>
+    <circle cx="120" cy="350" r="6" fill="url(#nodeGradient)"/>
+    <circle cx="120" cy="350" r="2" fill="#FFFFFF" opacity="0.9"/>
+
+    <circle cx="400" cy="320" r="7" fill="url(#nodeGradient)"/>
+    <circle cx="400" cy="320" r="2.5" fill="#FFFFFF" opacity="0.9"/>
+
+    <circle cx="350" cy="500" r="5" fill="url(#nodeGradient)"/>
+    <circle cx="350" cy="500" r="1.8" fill="#FFFFFF" opacity="0.9"/>
+
+    <circle cx="160" cy="490" r="6" fill="url(#nodeGradient)"/>
+    <circle cx="160" cy="490" r="2" fill="#FFFFFF" opacity="0.9"/>
+  </g>
+
+  <!-- Foreground connection arcs -->
+  <g stroke="#BBCCD7" stroke-width="1" stroke-opacity="0.5" fill="none">
+    <path d="M 120 350 Q 180 365 200 380"/>
+    <path d="M 400 320 Q 340 350 320 370"/>
+    <path d="M 350 500 Q 310 460 290 440"/>
+    <path d="M 160 490 Q 200 450 220 430"/>
+  </g>
+
+  <!-- Subtle outer rotation indicator dots -->
+  <g fill="#D7E2EA" opacity="0.4">
+    <circle cx="260" cy="190" r="2"/>
+    <circle cx="450" cy="380" r="2"/>
+    <circle cx="260" cy="570" r="2"/>
+    <circle cx="70" cy="380" r="2"/>
+  </g>
+</svg>

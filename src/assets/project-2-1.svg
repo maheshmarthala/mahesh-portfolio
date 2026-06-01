@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="p2-1-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1f26"/>
+      <stop offset="100%" stop-color="#0c1015"/>
+    </linearGradient>
+    <linearGradient id="p2-1-stage" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F1F8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#3D4A56" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="p2-1-active" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F1F8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#9bb3c4" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#p2-1-bg)"/>
+
+  <!-- Grid -->
+  <g stroke="#2a2f36" stroke-width="0.5" opacity="0.3">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="300" x2="800" y2="300"/>
+    <line x1="0" y1="450" x2="800" y2="450"/>
+  </g>
+
+  <text x="40" y="50" fill="#646973" font-family="Kanit, sans-serif" font-size="14" font-weight="500" letter-spacing="3">AGENTIC RAG PIPELINE — LANGGRAPH</text>
+
+  <!-- Ingestion lane (top) -->
+  <text x="40" y="100" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">INGESTION</text>
+
+  <g>
+    <!-- Documents in -->
+    <rect x="40" y="120" width="100" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="90" y="148" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">DOCS</text>
+    <text x="90" y="164" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">pdf • md • web</text>
+
+    <!-- Arrow -->
+    <line x1="140" y1="150" x2="175" y2="150" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="175,146 180,150 175,154" fill="#BBCCD7"/>
+
+    <!-- Chunk -->
+    <rect x="180" y="120" width="100" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="230" y="148" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">CHUNK</text>
+    <text x="230" y="164" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">langchain split</text>
+
+    <line x1="280" y1="150" x2="315" y2="150" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="315,146 320,150 315,154" fill="#BBCCD7"/>
+
+    <!-- Embed -->
+    <rect x="320" y="120" width="100" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="370" y="148" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">EMBED</text>
+    <text x="370" y="164" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">bedrock titan</text>
+
+    <line x1="420" y1="150" x2="455" y2="150" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="455,146 460,150 455,154" fill="#BBCCD7"/>
+
+    <!-- pgvector store -->
+    <rect x="460" y="115" width="120" height="70" rx="8" fill="url(#p2-1-active)" stroke="#E8F1F8" stroke-width="2"/>
+    <text x="520" y="143" text-anchor="middle" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="11" font-weight="700" letter-spacing="1">PGVECTOR</text>
+    <text x="520" y="160" text-anchor="middle" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="9">dense + BM25</text>
+    <text x="520" y="174" text-anchor="middle" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="9" opacity="0.7">hybrid index</text>
+  </g>
+
+  <!-- Query lane (middle) - LangGraph agent loop -->
+  <text x="40" y="240" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">AGENT LOOP</text>
+
+  <!-- Big rounded container -->
+  <rect x="40" y="260" width="720" height="180" rx="16" fill="#0c1015" stroke="#3D4A56" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="60" y="284" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">LANGGRAPH STATEGRAPH</text>
+
+  <g>
+    <!-- Planner -->
+    <rect x="80" y="305" width="120" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="140" y="333" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">PLANNER</text>
+    <text x="140" y="349" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">query rewrite</text>
+
+    <line x1="200" y1="335" x2="225" y2="335" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="225,331 230,335 225,339" fill="#BBCCD7"/>
+
+    <!-- Retrieve -->
+    <rect x="230" y="305" width="120" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="290" y="333" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">RETRIEVE</text>
+    <text x="290" y="349" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">+ rerank</text>
+
+    <line x1="350" y1="335" x2="375" y2="335" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="375,331 380,335 375,339" fill="#BBCCD7"/>
+
+    <!-- Grader -->
+    <rect x="380" y="305" width="120" height="60" rx="8" fill="url(#p2-1-active)" stroke="#E8F1F8" stroke-width="2"/>
+    <text x="440" y="333" text-anchor="middle" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="11" font-weight="700" letter-spacing="1">GRADER</text>
+    <text x="440" y="349" text-anchor="middle" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="9">relevance check</text>
+
+    <line x1="500" y1="335" x2="525" y2="335" stroke="#BBCCD7" stroke-width="1.5"/>
+    <polygon points="525,331 530,335 525,339" fill="#BBCCD7"/>
+
+    <!-- Synth -->
+    <rect x="530" y="305" width="120" height="60" rx="8" fill="url(#p2-1-stage)" stroke="#BBCCD7" stroke-width="1.5"/>
+    <text x="590" y="333" text-anchor="middle" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">SYNTHESIS</text>
+    <text x="590" y="349" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">claude • bedrock</text>
+
+    <!-- Loop back arrow on grader fail -->
+    <path d="M 440 365 Q 440 410 300 410 Q 140 410 140 375" stroke="#ffa657" stroke-width="1.5" fill="none" stroke-dasharray="4 4"/>
+    <polygon points="136,375 140,367 144,375" fill="#ffa657"/>
+    <text x="290" y="425" text-anchor="middle" fill="#ffa657" font-family="Kanit, sans-serif" font-size="9" letter-spacing="1">REFORMULATE ON FAIL</text>
+  </g>
+
+  <!-- Connection from vector store down to Retrieve -->
+  <path d="M 520 185 L 520 270 L 290 270 L 290 305" stroke="#BBCCD7" stroke-width="1" stroke-opacity="0.6" stroke-dasharray="3 3" fill="none"/>
+
+  <!-- Output -->
+  <text x="40" y="490" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">OUTPUT</text>
+
+  <rect x="40" y="510" width="720" height="60" rx="8" fill="#0c1015" stroke="#3D4A56" stroke-width="1"/>
+  <text x="60" y="538" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="11" font-weight="600" letter-spacing="1">FASTAPI</text>
+  <text x="140" y="538" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="10">→ swagger chat ui • inline citations</text>
+  <text x="740" y="538" text-anchor="end" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">DOCKER • ECS</text>
+  <text x="60" y="556" fill="#646973" font-family="Kanit, sans-serif" font-size="9">MCP server endpoint exposed for any compatible client</text>
+</svg>

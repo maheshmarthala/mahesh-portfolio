@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="p2-3-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1f26"/>
+      <stop offset="100%" stop-color="#0c1015"/>
+    </linearGradient>
+    <linearGradient id="p2-3-user" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E8F1F8"/>
+      <stop offset="100%" stop-color="#9bb3c4"/>
+    </linearGradient>
+    <linearGradient id="p2-3-bot" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f2630"/>
+      <stop offset="100%" stop-color="#15191f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#p2-3-bg)"/>
+
+  <!-- Window chrome -->
+  <rect x="0" y="0" width="800" height="48" fill="#1a1f26"/>
+  <circle cx="22" cy="24" r="6" fill="#ff5f56"/>
+  <circle cx="44" cy="24" r="6" fill="#ffbd2e"/>
+  <circle cx="66" cy="24" r="6" fill="#27c93f"/>
+  <text x="400" y="29" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="11" letter-spacing="2">RESEARCH ASSISTANT — SWAGGER UI</text>
+  <text x="780" y="29" text-anchor="end" fill="#646973" font-family="Kanit, sans-serif" font-size="10">MCP • v1.2</text>
+
+  <!-- Tag bar -->
+  <g transform="translate(40, 70)">
+    <rect x="0" y="0" width="90" height="22" rx="11" fill="#1f2630" stroke="#3D4A56"/>
+    <text x="45" y="15" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">POST /query</text>
+    <rect x="100" y="0" width="80" height="22" rx="11" fill="#1f2630" stroke="#3D4A56"/>
+    <text x="140" y="15" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">streaming</text>
+    <rect x="190" y="0" width="90" height="22" rx="11" fill="#0c1015" stroke="#7ee787"/>
+    <text x="235" y="15" text-anchor="middle" fill="#7ee787" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">● connected</text>
+  </g>
+
+  <!-- User message -->
+  <g transform="translate(220, 115)">
+    <rect x="0" y="0" width="540" height="60" rx="14" fill="url(#p2-3-user)"/>
+    <text x="20" y="26" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="13" font-weight="500">How does the HIPAA-aware audit trail work in the patient</text>
+    <text x="20" y="46" fill="#0C0C0C" font-family="Kanit, sans-serif" font-size="13" font-weight="500">management API, and what data is redacted in logs?</text>
+  </g>
+
+  <!-- Assistant message -->
+  <g transform="translate(40, 200)">
+    <rect x="0" y="0" width="640" height="290" rx="14" fill="url(#p2-3-bot)" stroke="#3D4A56" stroke-width="1"/>
+
+    <!-- Header -->
+    <text x="20" y="28" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">ASSISTANT</text>
+    <g transform="translate(80, 18)">
+      <rect x="0" y="0" width="70" height="16" rx="8" fill="#0c1015" stroke="#3D4A56" stroke-width="0.5"/>
+      <text x="35" y="12" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">retrieved 8</text>
+    </g>
+    <g transform="translate(160, 18)">
+      <rect x="0" y="0" width="80" height="16" rx="8" fill="#0c1015" stroke="#3D4A56" stroke-width="0.5"/>
+      <text x="40" y="12" text-anchor="middle" fill="#9bb3c4" font-family="Kanit, sans-serif" font-size="9">graded ✓ 6/8</text>
+    </g>
+
+    <!-- Body text -->
+    <g fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="12" font-weight="400">
+      <text x="20" y="62">The patient management API uses a structured audit logger that intercepts</text>
+      <text x="20" y="80">every request before persistence. PII fields — name, DOB, SSN, and full</text>
+      <text x="20" y="98">address — are routed through a redaction layer that hashes identifiers</text>
+      <text x="20" y="116">with a salted SHA-256, while metadata like access time, role, and resource</text>
+      <text x="20" y="134">type remains in plaintext for forensic queries</text>
+      <tspan x="320" dy="0" fill="#9bb3c4" font-size="10" font-weight="500">[1]</tspan>
+      <text x="338" y="134">. The audit table itself</text>
+      <text x="20" y="152">is append-only, enforced at the postgres level, so even an attacker with</text>
+      <text x="20" y="170">DB credentials cannot rewrite historical entries</text>
+      <tspan x="335" dy="0" fill="#9bb3c4" font-size="10" font-weight="500">[2]</tspan>
+      <text x="353" y="170">.</text>
+      <text x="20" y="196">Logs flowing to CloudWatch are scrubbed a second time by a guardrail filter</text>
+      <text x="20" y="214">that drops anything matching PII regex patterns before egress</text>
+      <tspan x="395" dy="0" fill="#9bb3c4" font-size="10" font-weight="500">[3]</tspan>
+      <text x="413" y="214">.</text>
+    </g>
+
+    <!-- Citation bar -->
+    <line x1="20" y1="234" x2="620" y2="234" stroke="#3D4A56" stroke-width="0.5"/>
+    <text x="20" y="252" fill="#646973" font-family="Kanit, sans-serif" font-size="9" letter-spacing="2">SOURCES</text>
+    <g font-family="Kanit, sans-serif" font-size="9">
+      <rect x="20" y="260" width="180" height="20" rx="4" fill="#0c1015" stroke="#3D4A56" stroke-width="0.5"/>
+      <text x="28" y="274" fill="#9bb3c4">[1] audit_logger.py · §2.3</text>
+
+      <rect x="210" y="260" width="180" height="20" rx="4" fill="#0c1015" stroke="#3D4A56" stroke-width="0.5"/>
+      <text x="218" y="274" fill="#9bb3c4">[2] schema/audit.sql · §1</text>
+
+      <rect x="400" y="260" width="200" height="20" rx="4" fill="#0c1015" stroke="#3D4A56" stroke-width="0.5"/>
+      <text x="408" y="274" fill="#9bb3c4">[3] guardrails/pii_filter.md</text>
+    </g>
+  </g>
+
+  <!-- Input bar -->
+  <g transform="translate(40, 520)">
+    <rect x="0" y="0" width="720" height="50" rx="25" fill="#1f2630" stroke="#3D4A56" stroke-width="1"/>
+    <text x="30" y="30" fill="#646973" font-family="Kanit, sans-serif" font-size="12">Ask a follow-up...</text>
+    <circle cx="680" cy="25" r="18" fill="url(#p2-3-user)"/>
+    <path d="M 674 25 L 686 25 M 682 21 L 686 25 L 682 29" stroke="#0C0C0C" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

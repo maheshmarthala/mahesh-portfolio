@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="p2-2-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1f26"/>
+      <stop offset="100%" stop-color="#0c1015"/>
+    </linearGradient>
+    <linearGradient id="p2-2-card" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1f2630"/>
+      <stop offset="100%" stop-color="#15191f"/>
+    </linearGradient>
+    <linearGradient id="p2-2-bar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9bb3c4"/>
+      <stop offset="100%" stop-color="#E8F1F8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="600" fill="url(#p2-2-bg)"/>
+
+  <text x="40" y="50" fill="#646973" font-family="Kanit, sans-serif" font-size="14" font-weight="500" letter-spacing="3">RAGAS EVALUATION HARNESS</text>
+  <text x="760" y="50" text-anchor="end" fill="#646973" font-family="Kanit, sans-serif" font-size="11" letter-spacing="2">CI INTEGRATED</text>
+
+  <!-- Three metric cards -->
+  <g>
+    <!-- Faithfulness -->
+    <rect x="40" y="85" width="240" height="160" rx="12" fill="url(#p2-2-card)" stroke="#3D4A56" stroke-width="1"/>
+    <text x="60" y="115" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">FAITHFULNESS</text>
+    <text x="60" y="170" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="46" font-weight="700">0.92</text>
+    <text x="60" y="195" fill="#7ee787" font-family="Kanit, sans-serif" font-size="11" font-weight="500">▲ +0.18</text>
+    <text x="120" y="195" fill="#646973" font-family="Kanit, sans-serif" font-size="10">vs baseline</text>
+    <!-- mini bars -->
+    <g fill="#3D4A56">
+      <rect x="60" y="215" width="6" height="14"/>
+      <rect x="70" y="218" width="6" height="11"/>
+      <rect x="80" y="212" width="6" height="17"/>
+      <rect x="90" y="208" width="6" height="21"/>
+      <rect x="100" y="210" width="6" height="19"/>
+      <rect x="110" y="205" width="6" height="24"/>
+      <rect x="120" y="200" width="6" height="29" fill="#9bb3c4"/>
+      <rect x="130" y="198" width="6" height="31" fill="#9bb3c4"/>
+      <rect x="140" y="195" width="6" height="34" fill="#E8F1F8"/>
+    </g>
+
+    <!-- Answer Relevance -->
+    <rect x="290" y="85" width="240" height="160" rx="12" fill="url(#p2-2-card)" stroke="#3D4A56" stroke-width="1"/>
+    <text x="310" y="115" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">ANSWER RELEVANCE</text>
+    <text x="310" y="170" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="46" font-weight="700">0.89</text>
+    <text x="310" y="195" fill="#7ee787" font-family="Kanit, sans-serif" font-size="11" font-weight="500">▲ +0.21</text>
+    <text x="370" y="195" fill="#646973" font-family="Kanit, sans-serif" font-size="10">post-LoRA</text>
+    <g fill="#3D4A56">
+      <rect x="310" y="218" width="6" height="11"/>
+      <rect x="320" y="215" width="6" height="14"/>
+      <rect x="330" y="212" width="6" height="17"/>
+      <rect x="340" y="216" width="6" height="13"/>
+      <rect x="350" y="210" width="6" height="19"/>
+      <rect x="360" y="205" width="6" height="24" fill="#9bb3c4"/>
+      <rect x="370" y="200" width="6" height="29" fill="#9bb3c4"/>
+      <rect x="380" y="198" width="6" height="31" fill="#E8F1F8"/>
+      <rect x="390" y="202" width="6" height="27" fill="#E8F1F8"/>
+    </g>
+
+    <!-- Context Precision -->
+    <rect x="540" y="85" width="220" height="160" rx="12" fill="url(#p2-2-card)" stroke="#3D4A56" stroke-width="1"/>
+    <text x="560" y="115" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">CONTEXT PRECISION</text>
+    <text x="560" y="170" fill="#E8F1F8" font-family="Kanit, sans-serif" font-size="46" font-weight="700">0.87</text>
+    <text x="560" y="195" fill="#7ee787" font-family="Kanit, sans-serif" font-size="11" font-weight="500">▲ +0.14</text>
+    <text x="620" y="195" fill="#646973" font-family="Kanit, sans-serif" font-size="10">w/ reranker</text>
+    <g fill="#3D4A56">
+      <rect x="560" y="220" width="6" height="9"/>
+      <rect x="570" y="215" width="6" height="14"/>
+      <rect x="580" y="218" width="6" height="11"/>
+      <rect x="590" y="212" width="6" height="17"/>
+      <rect x="600" y="208" width="6" height="21"/>
+      <rect x="610" y="205" width="6" height="24" fill="#9bb3c4"/>
+      <rect x="620" y="202" width="6" height="27" fill="#9bb3c4"/>
+      <rect x="630" y="200" width="6" height="29" fill="#E8F1F8"/>
+    </g>
+  </g>
+
+  <!-- Larger chart: regression tracking over CI runs -->
+  <rect x="40" y="270" width="720" height="240" rx="12" fill="url(#p2-2-card)" stroke="#3D4A56" stroke-width="1"/>
+  <text x="60" y="298" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="2">FAITHFULNESS — LAST 30 CI RUNS</text>
+  <text x="740" y="298" text-anchor="end" fill="#7ee787" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">REGRESSION GUARD ACTIVE</text>
+
+  <!-- Chart area -->
+  <g transform="translate(80, 320)">
+    <!-- Y axis -->
+    <line x1="0" y1="0" x2="0" y2="160" stroke="#3D4A56" stroke-width="1"/>
+    <line x1="0" y1="160" x2="640" y2="160" stroke="#3D4A56" stroke-width="1"/>
+
+    <!-- Grid lines -->
+    <g stroke="#2a2f36" stroke-width="0.5" stroke-dasharray="2 4">
+      <line x1="0" y1="40" x2="640" y2="40"/>
+      <line x1="0" y1="80" x2="640" y2="80"/>
+      <line x1="0" y1="120" x2="640" y2="120"/>
+    </g>
+
+    <!-- Y labels -->
+    <g fill="#646973" font-family="Kanit, sans-serif" font-size="9">
+      <text x="-10" y="4" text-anchor="end">1.0</text>
+      <text x="-10" y="44" text-anchor="end">0.9</text>
+      <text x="-10" y="84" text-anchor="end">0.8</text>
+      <text x="-10" y="124" text-anchor="end">0.7</text>
+      <text x="-10" y="164" text-anchor="end">0.6</text>
+    </g>
+
+    <!-- Threshold line -->
+    <line x1="0" y1="60" x2="640" y2="60" stroke="#ffa657" stroke-width="1" stroke-dasharray="6 4"/>
+    <text x="645" y="63" fill="#ffa657" font-family="Kanit, sans-serif" font-size="9">threshold</text>
+
+    <!-- Line chart path -->
+    <path
+      d="M 0 100 L 22 95 L 44 105 L 66 90 L 88 85 L 110 95 L 132 75 L 154 70 L 176 80 L 198 65 L 220 60 L 242 55 L 264 65 L 286 50 L 308 55 L 330 45 L 352 50 L 374 40 L 396 45 L 418 35 L 440 40 L 462 30 L 484 35 L 506 25 L 528 30 L 550 22 L 572 28 L 594 20 L 616 25 L 638 18"
+      stroke="url(#p2-2-bar)"
+      stroke-width="2.5"
+      fill="none"
+    />
+
+    <!-- Area fill under line -->
+    <path
+      d="M 0 100 L 22 95 L 44 105 L 66 90 L 88 85 L 110 95 L 132 75 L 154 70 L 176 80 L 198 65 L 220 60 L 242 55 L 264 65 L 286 50 L 308 55 L 330 45 L 352 50 L 374 40 L 396 45 L 418 35 L 440 40 L 462 30 L 484 35 L 506 25 L 528 30 L 550 22 L 572 28 L 594 20 L 616 25 L 638 18 L 638 160 L 0 160 Z"
+      fill="url(#p2-2-bar)"
+      fill-opacity="0.1"
+    />
+
+    <!-- Recent point -->
+    <circle cx="638" cy="18" r="5" fill="#E8F1F8"/>
+    <circle cx="638" cy="18" r="9" fill="none" stroke="#E8F1F8" stroke-opacity="0.4"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="40" y="555" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">MLFLOW EXPERIMENT TRACKING • GOLDEN QA DATASET • LORA / PEFT ADAPTERS</text>
+  <text x="760" y="555" text-anchor="end" fill="#646973" font-family="Kanit, sans-serif" font-size="10" letter-spacing="1">v2.4.1 — RUN #847</text>
+</svg>
